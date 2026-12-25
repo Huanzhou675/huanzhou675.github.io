@@ -14,6 +14,7 @@ const CATEGORIES = [
 ];
 
 const PHOTOS = [
+  { src: "IMG/arbol-solo-my395onf23.jpg", cat: "paisajes", title: "Árbol navidad de Madrid" },
   { src: "IMG/yo-mwccoeby9.jpg", cat: "motos", title: "cf moto 675srr" },
   { src: "IMG/img-2218-1-mwcd3c0a21.jpg", cat: "motos", title: "cf moto 675srr" },
   { src: "IMG/img-1706-mwcd3c3322.jpg", cat: "motos", title: "cf moto 675srr" },
