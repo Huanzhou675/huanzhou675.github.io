@@ -1,0 +1,6 @@
+# Permite a Google y a los demás buscadores ver toda la web
+User-agent: *
+Allow: /
+
+# Lista de páginas de la web
+Sitemap: https://huanzhou675.github.io/sitemap.xml

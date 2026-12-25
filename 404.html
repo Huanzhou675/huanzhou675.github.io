@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141414">
+<title>Página no encontrada · Huan Zhou</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Ctext x='32' y='50' font-family='Impact,Arial Narrow,sans-serif' font-size='38' text-anchor='middle' fill='%23e8e5de'%3EHZ%3C/text%3E%3C/svg%3E">
+<!--
+  Página de error 404. GitHub Pages la muestra sola cuando alguien entra
+  en una dirección que no existe. Los estilos van dentro de este archivo
+  porque la página puede aparecer en cualquier ruta (por ejemplo /a/b/c)
+  y ahí los enlaces relativos a style.css no funcionarían.
+-->
+<style>
+:root{
+  --bg:#141414; --bg-2:#1c1c1b; --line:#2c2c2a;
+  --text:#e8e5de; --muted:#8f8d86;
+  --accent:#d4a24c; --accent-ink:#17120a;
+  --pad:clamp(16px,2.6vw,40px); --r:2px;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+
+.page{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:28px var(--pad) 24px;overflow:hidden}
+/* La foto de portada, muy oscura, de fondo */
+.bg{position:absolute;inset:0;z-index:0;background:radial-gradient(120% 90% at 70% 20%,#23272d 0%,#14161a 70%)}
+.bg img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s var(--ease)}
+.bg img.in{opacity:.22}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.55) 0%,rgba(20,20,20,.2) 40%,var(--bg) 100%)}
+.page > *:not(.bg){position:relative;z-index:1}
+
+.logo{font:900 44px/.85 var(--display);letter-spacing:.03em;text-decoration:none;text-transform:uppercase;align-self:flex-start}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.code{font:900 clamp(120px,26vw,340px)/.8 var(--display);letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1.5px #55534e;user-select:none}
+h1{font:800 clamp(36px,6vw,84px)/.92 var(--display);text-transform:uppercase;letter-spacing:.01em;max-width:16ch;margin-top:clamp(8px,2vw,20px);text-wrap:balance}
+p{color:#c6c3bb;max-width:46ch;margin-top:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px;padding:11px 20px;border-radius:var(--r);text-decoration:none;transition:background .2s,border-color .2s}
+.btn:hover{background:#e3b565;border-color:#e3b565}
+.btn.ghost{background:none;color:var(--text);border-color:#55534e}
+.btn.ghost:hover{border-color:var(--text);background:none}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bg" aria-hidden="true"><img id="bg" alt=""></div>
+
+  <a class="logo home-link" href="/" aria-label="Huan Zhou, inicio">Huan<br>Zhou</a>
+
+  <main>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>Esta foto no salió.</h1>
+    <p>La página que buscas no existe o ha cambiado de sitio. Pasa a menudo: hasta el mejor encuadre se pierde alguna vez.</p>
+    <div class="actions">
+      <a class="btn home-link" href="/">Volver al inicio</a>
+      <a class="btn ghost" id="to-portfolio" href="/#all">Ver el portafolio</a>
+    </div>
+  </main>
+
+  <footer>© <span id="year"></span> Huan Zhou</footer>
+</div>
+
+<script>
+/* Averigua dónde empieza la web para que los enlaces, las fuentes y la
+   foto funcionen tanto en usuario.github.io/ como en usuario.github.io/repositorio/ */
+(async () => {
+  document.getElementById("year").textContent = new Date().getFullYear();
+  let base = "/", home = "";
+  const first = location.pathname.split("/").filter(Boolean)[0];
+  if (location.protocol === "file:"){
+    /* Abierta con doble clic desde el ordenador: la web está en la misma carpeta */
+    base = location.href.replace(/[^/]*([?#].*)?$/, "");
+    home = "index.html";
+  } else if (first){
+    try{
+      const r = await fetch("/" + first + "/index.html", {method: "HEAD", cache: "no-store"});
+      if (r.ok) base = "/" + first + "/";
+    }catch(e){}
+  }
+  document.querySelectorAll(".home-link").forEach(a => a.href = base + home);
+  document.getElementById("to-portfolio").href = base + home + "#all";
+
+  /* Fuentes y foto de portada desde la propia web */
+  const fonts = [
+    ["Big Shoulders Display", "big-shoulders-display-latin.woff2", "700 900"],
+    ["Schibsted Grotesk", "schibsted-grotesk-latin.woff2", "400 700"]
+  ];
+  fonts.forEach(([family, file, weight]) => {
+    const f = new FontFace(family, `url(${base}fonts/${file}) format("woff2")`, {weight, display: "swap"});
+    f.load().then(ff => document.fonts.add(ff)).catch(() => {});
+  });
+  const bg = document.getElementById("bg");
+  bg.onload = () => bg.classList.add("in");
+  bg.onerror = () => bg.remove();
+  bg.src = base + "IMG/fondoInicio.jpg";
+})();
+</script>
+</body>
+</html>

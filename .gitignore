@@ -1,0 +1,11 @@
+# No se publican en la web:
+# el gestor de fotos se usa solo en tu ordenador
+admin.html
+
+# configuración local de Claude
+.claude/
+
+# archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
